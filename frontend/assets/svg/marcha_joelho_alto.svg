@@ -1,0 +1,13 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+  <circle cx="158" cy="34" r="13" fill="var(--svg-skin)"/>
+  <rect x="145" y="50" width="26" height="44" rx="9" fill="var(--svg-shirt)"/>
+  <polyline points="148,58 124,78 134,98" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="170,58 192,70 202,48" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="154" y1="96" x2="152" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+  <!-- Joelho alto na linha da cintura -->
+  <polyline points="166,94 202,88 198,124" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218 120 L218 82" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="212,88 218,76 224,88" fill="var(--svg-arrow)"/>
+</svg>

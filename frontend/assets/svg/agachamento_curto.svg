@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+  <circle cx="152" cy="48" r="12" fill="var(--svg-skin)"/>
+  <!-- Tronco levemente inclinado -->
+  <line x1="148" y1="62" x2="136" y2="104" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+  <!-- Braços à frente -->
+  <line x1="152" y1="68" x2="206" y2="68" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Meio agachamento -->
+  <polyline points="136,106 168,118 164,148" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seta quadril para trás -->
+  <path d="M116 94 Q104 106 114 118" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="108,118 118,122 116,112" fill="var(--svg-arrow)"/>
+</svg>

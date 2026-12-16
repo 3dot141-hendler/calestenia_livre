@@ -1,0 +1,16 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+  <circle cx="160" cy="36" r="13" fill="var(--svg-skin)"/>
+  <rect x="144" y="52" width="32" height="42" rx="9" fill="var(--svg-shirt)"/>
+  <!-- Mãos na cintura -->
+  <polyline points="144,60 126,78 144,92" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="176,60 194,78 176,92" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pernas (uma girando o tornozelo) -->
+  <line x1="152" y1="96" x2="148" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+  <line x1="168" y1="96" x2="188" y2="136" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+  <!-- Seta quadril -->
+  <ellipse cx="160" cy="94" rx="34" ry="8" fill="none" stroke="var(--svg-arrow)" stroke-width="2.8" stroke-dasharray="6 4"/>
+  <!-- Seta tornozelo -->
+  <circle cx="192" cy="140" r="10" fill="none" stroke="var(--svg-arrow)" stroke-width="2.5"/>
+</svg>

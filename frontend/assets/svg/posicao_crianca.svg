@@ -1,0 +1,12 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+  <!-- Quadril sobre calcanhares -->
+  <polyline points="236,144 196,144 212,110" fill="none" stroke="var(--svg-shorts)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tronco curvado à frente -->
+  <path d="M210 112 Q166 96 130 132" fill="none" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="118" cy="134" r="11" fill="var(--svg-skin)"/>
+  <!-- Braços estendidos no chão -->
+  <line x1="136" y1="134" x2="62" y2="144" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M180 86 Q156 80 138 96" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+</svg>

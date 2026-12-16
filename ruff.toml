@@ -1,0 +1,12 @@
+# Target Python 3.12 para manter compatibilidade com Docker python:3.12-slim (ARM64)
+target-version = "py312"
+line-length = 100
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

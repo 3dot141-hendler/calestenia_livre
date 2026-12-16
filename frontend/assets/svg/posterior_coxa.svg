@@ -1,0 +1,11 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+  <!-- Perna estendida à frente -->
+  <line x1="126" y1="142" x2="246" y2="142" stroke="var(--svg-shorts)" stroke-width="13" stroke-linecap="round"/>
+  <!-- Tronco inclinado alcançando a canela -->
+  <line x1="126" y1="136" x2="170" y2="96" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="182" cy="84" r="11" fill="var(--svg-skin)"/>
+  <line x1="168" y1="102" x2="224" y2="136" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M196 106 L220 120" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+</svg>

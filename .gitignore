@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Ambientes Virtuais
+.venv/
+venv/
+
+# Variaveis de Ambiente e Segredos
+.env
+.env.local
+
+# Banco de Dados SQLite (WAL)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Frontend / Mobile (Capacitor futuro)
+node_modules/
+dist/
+android/
+
+# IDE e Sistema Operacional
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.DS_Store
+Thumbs.db

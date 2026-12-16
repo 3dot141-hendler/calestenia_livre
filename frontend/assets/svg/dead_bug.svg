@@ -1,0 +1,16 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+  <!-- Deitado de costas com lombar colada no chão -->
+  <circle cx="96" cy="134" r="11" fill="var(--svg-skin)"/>
+  <line x1="112" y1="138" x2="178" y2="138" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+  <!-- Um braço para cima, outro esticado para trás -->
+  <line x1="122" y1="132" x2="122" y2="76" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="116" y1="136" x2="54" y2="122" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Uma perna a 90 graus, outra esticada à frente -->
+  <polyline points="178,136 184,92 224,92" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="180" y1="138" x2="256" y2="128" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+  <!-- Seta extensão oposta -->
+  <path d="M236 112 L262 112" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="256,106 268,112 256,118" fill="var(--svg-arrow)"/>
+</svg>

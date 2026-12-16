@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="45" y="148" width="230" height="9" rx="4" fill="var(--svg-mat)"/>
+  <!-- Cabeça olhando para o chão -->
+  <circle cx="222" cy="96" r="11" fill="var(--svg-skin)"/>
+  <!-- Tronco reto dos ombros até os joelhos apoiados -->
+  <line x1="208" y1="102" x2="144" y2="118" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+  <!-- Coxas até os joelhos apoiados no colchonete -->
+  <line x1="144" y1="118" x2="104" y2="144" stroke="var(--svg-shorts)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Canelas e pés elevados fora do chão -->
+  <line x1="104" y1="144" x2="72" y2="112" stroke="var(--svg-skin)" stroke-width="9" stroke-linecap="round"/>
+  <!-- Antebraços e cotovelos abaixo dos ombros -->
+  <polyline points="204,106 204,144 234,144" fill="none" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Linha guia de alinhamento e abdômen firme -->
+  <line x1="110" y1="130" x2="210" y2="88" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <text x="160" y="72" text-anchor="middle" fill="var(--svg-arrow)" font-size="11" font-weight="700">JOELHOS NO COLCHONETE • TRONCO RETO</text>
+</svg>

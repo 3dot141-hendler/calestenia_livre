@@ -1,0 +1,13 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="65" y="150" width="190" height="8" rx="4" fill="var(--svg-mat)"/>
+  <circle cx="160" cy="36" r="12" fill="var(--svg-skin)"/>
+  <rect x="148" y="52" width="24" height="44" rx="8" fill="var(--svg-shirt)"/>
+  <!-- Perna da frente 90 graus -->
+  <polyline points="164,96 202,98 202,148" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Perna de trás descendo -->
+  <polyline points="154,96 146,138 112,146" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seta passo para trás -->
+  <path d="M126 116 L102 116" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="108,110 96,116 108,122" fill="var(--svg-arrow)"/>
+</svg>

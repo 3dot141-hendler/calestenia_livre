@@ -1,0 +1,80 @@
+/* =========================================================
+   DESIGN TOKENS & TEMAS (DARK PADRÃO / LIGHT OPCIONAL)
+   ========================================================= */
+:root {
+  --bg-app: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-surface-2: #273549;
+  --bg-elevated: #0b1220;
+  --border: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-sky: #0ea5e9;
+  --accent-sky-dark: #0284c7;
+  --accent-emerald: #10b981;
+  --accent-emerald-dark: #059669;
+  --accent-amber: #f59e0b;
+  --accent-amber-bg: rgba(245, 158, 11, 0.12);
+  --accent-sky-bg: rgba(14, 165, 233, 0.14);
+  --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+  --danger: #ef4444;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --svg-bg: #0b1220;
+  --svg-floor: #334155;
+  --svg-mat: #0ea5e9;
+  --svg-skin: #e2e8f0;
+  --svg-shirt: #38bdf8;
+  --svg-shorts: #1e293b;
+  --svg-prop: #475569;
+  --svg-arrow: #10b981;
+}
+
+[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f8fafc;
+  --bg-elevated: #e2e8f0;
+  --border: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-amber-bg: rgba(245, 158, 11, 0.14);
+  --accent-sky-bg: rgba(14, 165, 233, 0.12);
+  --accent-emerald-bg: rgba(16, 185, 129, 0.12);
+  --shadow-card: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  --svg-bg: #f8fafc;
+  --svg-floor: #cbd5e1;
+  --svg-mat: #0284c7;
+  --svg-skin: #334155;
+  --svg-shirt: #0ea5e9;
+  --svg-shorts: #0f172a;
+  --svg-prop: #94a3b8;
+  --svg-arrow: #059669;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.45;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}

@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Calistenia Personal Trainer — Treino em Casa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & TEMAS (DARK PADRÃO / LIGHT OPCIONAL)
+       ========================================================= */
+    :root {
+      --bg-app: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-2: #273549;
+      --bg-elevated: #0b1220;
+      --border: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-sky: #0ea5e9;
+      --accent-sky-dark: #0284c7;
+      --accent-emerald: #10b981;
+      --accent-emerald-dark: #059669;
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.12);
+      --accent-sky-bg: rgba(14, 165, 233, 0.14);
+      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --svg-bg: #0b1220;
+      --svg-floor: #334155;
+      --svg-mat: #0ea5e9;
+      --svg-skin: #e2e8f0;
+      --svg-shirt: #38bdf8;
+      --svg-shorts: #1e293b;
+      --svg-prop: #475569;
+      --svg-arrow: #10b981;
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --border: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-sky-bg: rgba(14, 165, 233, 0.12);
+      --accent-emerald-bg: rgba(16, 185, 129, 0.12);
+      --shadow-card: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+      --svg-bg: #f8fafc;
+      --svg-floor: #cbd5e1;
+      --svg-mat: #0284c7;
+      --svg-skin: #334155;
+      --svg-shirt: #0ea5e9;
+      --svg-shorts: #0f172a;
+      --svg-prop: #94a3b8;
+      --svg-arrow: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       LAYOUT PRINCIPAL
+       ========================================================= */
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-sky);
+    }
+
+    /* =========================================================
+       CARDS & COMPONENTES REUTILIZÁVEIS
+       ========================================================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-sky {
+      background: var(--accent-sky-bg);
+      color: var(--accent-sky);
+    }
+
+    .badge-emerald {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald);
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    /* =========================================================
+       RASTREADOR SEMANAL
+       ========================================================= */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tracker-stat {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .tracker-stat .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .tracker-stat .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       SELETOR DE TREINOS
+       ========================================================= */
+    .workout-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .workout-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .workout-launch-card {
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .workout-launch-card:hover {
+      border-color: var(--accent-sky);
+    }
+
+    .workout-launch-card:active {
+      transform: scale(0.985);
+    }
+
+    .workout-launch-card.recommended {
+      border-color: var(--accent-emerald);
+      background: linear-gradient(180deg, var(--accent-emerald-bg), var(--bg-surface-2));
+    }
+
+    .workout-launch-card h3 {
+      margin: 6px 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .workout-launch-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .launch-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-sky);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+    }
+
+    .workout-launch-card.recommended .launch-cta {
+      background: var(--accent-emerald);
+    }
+
+    .quick-blocks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .quick-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 11px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent-sky);
+    }
+
+    /* =========================================================
+       CONFIGURAÇÕES
+       ========================================================= */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .settings-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .setting-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .setting-item.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .segmented {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      flex: 1;
+      min-width: 64px;
+      padding: 8px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-sky);
+      border-color: var(--accent-sky);
+      color: #ffffff;
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-sky);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent-sky);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-amber {
+      background: var(--accent-amber-bg);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent-emerald);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* =========================================================
+       TELA DE TREINO ATIVO
+       ========================================================= */
+    .hidden {
+      display: none !important;
+    }
+
+    .workout-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-sky), var(--accent-emerald));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .phase-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exercise-title-main {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .exercise-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .illustration-box {
+      width: 100%;
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      min-height: 185px;
+    }
+
+    .illustration-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    /* Cronômetro circular e contador de reps */
+    .timer-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+      width: 176px;
+      height: 176px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--bg-surface-2);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent-sky);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s linear, stroke 0.2s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .timer-big {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .timer-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .rep-cue-pill {
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-sky-bg);
+      color: var(--accent-sky);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Blocos de instrução e erro a evitar */
+    .info-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+
+    .info-box-exec {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .info-box-warn {
+      background: var(--accent-amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .info-box-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-box-warn .info-box-title {
+      color: var(--accent-amber);
+    }
+
+    .info-box-exec .info-box-title {
+      color: var(--accent-sky);
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .info-box .breath-note {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Barra de controles inferiores ergonômicos */
+    .workout-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-sky);
+      border-color: var(--accent-sky);
+      color: #ffffff;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .phase-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .phase-actions .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* Prévia do próximo exercício no descanso */
+    .next-preview {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .next-preview-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       MODAL DE LISTA COMPLETA (DECK DE EXERCÍCIOS)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+    }
+
+    .deck-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .deck-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .deck-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Toast de feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-primary);
+      color: var(--bg-app);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Tela de conclusão */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M6 8H5a4 4 0 0 0 0 8h1"/>
+            <line x1="6" y1="12" x2="18" y2="12"/>
+            <line x1="8" y1="6" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="18"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Calistenia Personal</h1>
+          <p>30 min • Sem impacto • Em casa</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnOpenDeck" class="icon-btn" title="Ver Lista Completa de Exercícios" aria-label="Ver Lista Completa de Exercícios">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <line x1="7" y1="9" x2="17" y2="9"/>
+            <line x1="7" y1="13" x2="14" y2="13"/>
+          </svg>
+        </button>
+        <button id="btnToggleTheme" class="icon-btn" title="Alternar tema Claro/Escuro" aria-label="Alternar tema">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         TELA 1: HOME / CONFIGURAÇÃO
+         ======================================================= -->
+    <main id="screenHome">
+      <!-- Rastreador Semanal -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Seu Progresso Semanal
+          </h2>
+          <span id="nextSuggestionBadge" class="badge badge-emerald">Sugestão: Treino A</span>
+        </div>
+        <div class="tracker-grid">
+          <div class="tracker-stat">
+            <span id="statTotalWorkouts" class="stat-value">0</span>
+            <span class="stat-label">Treinos feitos</span>
+          </div>
+          <div class="tracker-stat">
+            <span id="statLastWorkout" class="stat-value">—</span>
+            <span class="stat-label">Último treino</span>
+          </div>
+          <div class="tracker-stat">
+            <span id="statNextWorkout" class="stat-value">A</span>
+            <span class="stat-label">Próximo sugerido</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seletor de Treinos -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Escolher Treino
+          </h2>
+          <span class="badge badge-sky">1,91m • 115kg • Zero Impacto</span>
+        </div>
+
+        <div class="workout-cards">
+          <button id="cardTrainA" class="workout-launch-card" data-launch="fullA">
+            <div>
+              <span class="badge badge-sky">30 min • Completo</span>
+              <h3>Treino A Completo</h3>
+              <p>Aquecimento (5m) + Circuito Força Base &amp; Gasto Calórico + Alongamento (5m).</p>
+            </div>
+            <span class="launch-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Iniciar Treino A
+            </span>
+          </button>
+
+          <button id="cardTrainB" class="workout-launch-card" data-launch="fullB">
+            <div>
+              <span class="badge badge-sky">30 min • Completo</span>
+              <h3>Treino B Completo</h3>
+              <p>Aquecimento (5m) + Circuito Core, Postura &amp; Resistência + Alongamento (5m).</p>
+            </div>
+            <span class="launch-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Iniciar Treino B
+            </span>
+          </button>
+        </div>
+
+        <div class="setting-label" style="margin-top: 6px;">Blocos Individuais Rápidos</div>
+        <div class="quick-blocks">
+          <button class="quick-btn" data-launch="warmup">
+            <span>Só Aquecimento (5m)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="quick-btn" data-launch="circuitA">
+            <span>Só Circuito A</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="quick-btn" data-launch="circuitB">
+            <span>Só Circuito B</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="quick-btn" data-launch="cooldown">
+            <span>Só Alongamento (5m)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Configurações do Personal Trainer -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            Configurações do Treino e Voz
+          </h2>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-item">
+            <span class="setting-label">Voltas no Circuito</span>
+            <div class="segmented" data-setting="rounds">
+              <button class="seg-btn" data-val="2">2 voltas (Sem 1-2)</button>
+              <button class="seg-btn" data-val="3">3 voltas (Completo)</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <span class="setting-label">Descanso entre Exercícios</span>
+            <div class="segmented" data-setting="restTime">
+              <button class="seg-btn" data-val="30">30s</button>
+              <button class="seg-btn" data-val="35">35s</button>
+              <button class="seg-btn" data-val="40">40s</button>
+              <button class="seg-btn" data-val="45">45s</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <span class="setting-label">Tempo de Prancha / Escalador</span>
+            <div class="segmented" data-setting="plankTime">
+              <button class="seg-btn" data-val="20">20s</button>
+              <button class="seg-btn" data-val="25">25s</button>
+              <button class="seg-btn" data-val="30">30s</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <span class="setting-label">Preparação (Explicação do Personal)</span>
+            <div class="segmented" data-setting="prepTime">
+              <button class="seg-btn" data-val="12">12s</button>
+              <button class="seg-btn" data-val="15">15s</button>
+              <button class="seg-btn" data-val="18">18s</button>
+              <button class="seg-btn" data-val="0">Manual</button>
+            </div>
+          </div>
+
+          <div class="setting-item full-span">
+            <span class="setting-label">Contagem de Repetições Guiada por Voz</span>
+            <div class="segmented" data-setting="repPace">
+              <button class="seg-btn" data-val="4">Lento (4s/rep)</button>
+              <button class="seg-btn" data-val="3">Normal (3s/rep)</button>
+              <button class="seg-btn" data-val="2.5">Dinâmico (2.5s)</button>
+              <button class="seg-btn" data-val="0">Manual</button>
+            </div>
+          </div>
+
+          <div class="setting-item full-span">
+            <div class="toggle-row" style="margin-bottom: 10px;">
+              <span class="setting-label" style="margin: 0;">Voz do Personal Trainer (PT-BR)</span>
+              <label class="switch">
+                <input type="checkbox" id="toggleVoice" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <label for="voiceSelect" class="setting-label">Voz disponível no navegador</label>
+              <select id="voiceSelect" class="select-input">
+                <option value="">Padrão Português (Brasil)</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <label for="voiceRate" class="setting-label">Velocidade da fala: <strong id="voiceRateLabel">1.05x</strong></label>
+              <div class="range-row">
+                <span style="font-size:0.75rem;color:var(--text-muted)">0.9x</span>
+                <input type="range" id="voiceRate" min="0.9" max="1.25" step="0.05" value="1.05" />
+                <span style="font-size:0.75rem;color:var(--text-muted)">1.25x</span>
+              </div>
+            </div>
+
+            <button id="btnTestAudio" class="btn btn-outline btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              Testar Voz e Áudio (Desbloquear no Celular)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         TELA 2: TREINO ATIVO
+         ======================================================= -->
+    <section id="screenWorkout" class="hidden">
+      <div class="workout-header">
+        <div>
+          <span id="wkBlockBadge" class="badge badge-sky">Aquecimento</span>
+          <span id="wkStepCounter" style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px; font-weight: 600;">1 / 18</span>
+        </div>
+        <button id="btnExitWorkout" class="btn btn-outline" style="padding: 7px 12px; font-size: 0.78rem;">
+          Encerrar
+        </button>
+      </div>
+
+      <div class="progress-track">
+        <div id="wkProgressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="card">
+        <div class="phase-banner">
+          <span id="wkPhaseBadge" class="badge badge-amber">PREPARE-SE</span>
+          <span id="wkTargetBadge" class="badge badge-emerald">12 repetições</span>
+        </div>
+
+        <h2 id="wkExerciseName" class="exercise-title-main">Agachamento Livre com Cadeira</h2>
+        <p id="wkExerciseMeta" class="exercise-meta">Volta 1 de 3 • Foco em força base</p>
+
+        <!-- Ilustração SVG -->
+        <div id="wkIllustration" class="illustration-box"></div>
+
+        <!-- Cronômetro Circular / Contador de Repetições -->
+        <div class="timer-stage">
+          <div class="ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 180 180">
+              <circle class="ring-bg" cx="90" cy="90" r="78" />
+              <circle id="wkRingProgress" class="ring-progress" cx="90" cy="90" r="78" stroke-dasharray="490.09" stroke-dashoffset="0" />
+            </svg>
+            <div class="ring-center">
+              <div id="wkTimerDisplay" class="timer-big">15s</div>
+              <div id="wkTimerSub" class="timer-sub">Preparação</div>
+            </div>
+          </div>
+          <div id="wkRepCuePill" class="rep-cue-pill hidden">Desça controlado</div>
+        </div>
+
+        <!-- Ações específicas da fase -->
+        <div id="wkPhaseActions" class="phase-actions"></div>
+
+        <!-- Prévia do Próximo Exercício (exibida no DESCANSO) -->
+        <div id="wkNextPreview" class="next-preview hidden">
+          <div class="next-preview-label">Próximo Exercício</div>
+          <strong id="wkNextName" style="font-size: 0.98rem;">Flexão Inclinada</strong>
+          <p id="wkNextMeta" style="margin: 3px 0 0; font-size: 0.82rem; color: var(--text-secondary);">10 repetições • Já deixe o apoio pronto</p>
+        </div>
+
+        <!-- Instruções de Execução e Erros a Evitar -->
+        <div id="wkInfoContainer" style="margin-top: 12px;">
+          <div class="info-box info-box-exec">
+            <div class="info-box-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Como Fazer
+            </div>
+            <p id="wkExecText"></p>
+            <p id="wkBreathText" class="breath-note"></p>
+          </div>
+
+          <div class="info-box info-box-warn">
+            <div class="info-box-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Erros a Evitar
+            </div>
+            <p id="wkErrorsText"></p>
+          </div>
+        </div>
+
+        <!-- Controles Inferiores -->
+        <div class="workout-controls">
+          <button id="btnPrevStep" class="ctrl-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            Anterior
+          </button>
+          <button id="btnPauseResume" class="ctrl-btn primary">
+            <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <span id="pauseLabel">Pausar</span>
+          </button>
+          <button id="btnReplayVoice" class="ctrl-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Ouvir
+          </button>
+          <button id="btnNextStep" class="ctrl-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            Próximo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TELA 3: CONCLUSÃO DO TREINO
+         ======================================================= -->
+    <section id="screenSummary" class="hidden">
+      <div class="card" style="text-align: center; padding: 24px 18px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--accent-emerald-bg); color: var(--accent-emerald); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h2 style="margin: 0 0 6px; font-size: 1.5rem; font-weight: 800;">Treino Concluído!</h2>
+        <p id="summarySubtitle" style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">Excelente trabalho mantendo a postura e protegendo suas articulações.</p>
+
+        <div class="summary-stats">
+          <div class="tracker-stat">
+            <span id="sumDuration" class="stat-value">00:00</span>
+            <span class="stat-label">Tempo total</span>
+          </div>
+          <div class="tracker-stat">
+            <span id="sumExercises" class="stat-value">0</span>
+            <span class="stat-label">Exercícios</span>
+          </div>
+          <div class="tracker-stat">
+            <span id="sumWorkoutTag" class="stat-value">A</span>
+            <span class="stat-label">Sessão</span>
+          </div>
+        </div>
+
+        <button id="btnSaveAndHome" class="btn btn-success btn-full" style="margin-bottom: 10px;">
+          Salvar no Histórico Semanal e Voltar
+        </button>
+        <button id="btnHomeNoSave" class="btn btn-outline btn-full">
+          Voltar sem salvar
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: LISTA COMPLETA DE EXERCÍCIOS (DECK) -->
+  <div id="deckModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deckTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="deckTitle" style="margin: 0; font-size: 1rem; font-weight: 800;">Lista Completa de Exercícios (18)</h3>
+        <button id="btnCloseDeck" class="icon-btn" aria-label="Fechar lista">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="deck-tabs" id="deckTabs">
+          <button class="seg-btn active" data-deck="warmup">Aquecimento (4)</button>
+          <button class="seg-btn" data-deck="circuitA">Treino A (5)</button>
+          <button class="seg-btn" data-deck="circuitB">Treino B (5)</button>
+          <button class="seg-btn" data-deck="cooldown">Alongamento (4)</button>
+        </div>
+        <div id="deckList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       1. ILUSTRAÇÕES VETORIAIS SVG SOB MEDIDA (18 EXERCÍCIOS)
+       ========================================================================= */
+    const SVG_LIBRARY = {
+      // AQUECIMENTO 1: Rotação de Ombros
+      rotacao_ombros: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+          <!-- Corpo em pé -->
+          <circle cx="160" cy="40" r="13" fill="var(--svg-skin)"/>
+          <rect x="142" y="57" width="36" height="44" rx="10" fill="var(--svg-shirt)"/>
+          <rect x="145" y="101" width="13" height="48" rx="5" fill="var(--svg-shorts)"/>
+          <rect x="162" y="101" width="13" height="48" rx="5" fill="var(--svg-shorts)"/>
+          <line x1="142" y1="64" x2="132" y2="108" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <line x1="178" y1="64" x2="188" y2="108" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Setas circulares nos ombros -->
+          <path d="M124 52 A16 16 0 1 1 116 74" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="112,70 120,78 122,68" fill="var(--svg-arrow)"/>
+          <path d="M196 52 A16 16 0 1 0 204 74" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="208,70 200,78 198,68" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // AQUECIMENTO 2: Rotação de Quadril e Tornozelos
+      rotacao_quadril: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+          <circle cx="160" cy="36" r="13" fill="var(--svg-skin)"/>
+          <rect x="144" y="52" width="32" height="42" rx="9" fill="var(--svg-shirt)"/>
+          <!-- Mãos na cintura -->
+          <polyline points="144,60 126,78 144,92" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="176,60 194,78 176,92" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Pernas (uma girando o tornozelo) -->
+          <line x1="152" y1="96" x2="148" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <line x1="168" y1="96" x2="188" y2="136" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Seta quadril -->
+          <ellipse cx="160" cy="94" rx="34" ry="8" fill="none" stroke="var(--svg-arrow)" stroke-width="2.8" stroke-dasharray="6 4"/>
+          <!-- Seta tornozelo -->
+          <circle cx="192" cy="140" r="10" fill="none" stroke="var(--svg-arrow)" stroke-width="2.5"/>
+        </svg>`,
+
+      // AQUECIMENTO 3: Marcha Parada Leve
+      marcha_leve: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+          <circle cx="158" cy="34" r="13" fill="var(--svg-skin)"/>
+          <rect x="145" y="50" width="26" height="44" rx="9" fill="var(--svg-shirt)"/>
+          <!-- Braços alternando -->
+          <polyline points="150,58 128,74 134,94" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="168,58 188,72 198,58" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Perna de apoio e joelho elevado -->
+          <line x1="154" y1="96" x2="152" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <polyline points="164,96 192,102 186,130" fill="none" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Seta subida do joelho -->
+          <path d="M210 124 L210 96" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="204,102 210,90 216,102" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // AQUECIMENTO 4: Agachamento Curto
+      agachamento_curto: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+          <circle cx="152" cy="48" r="12" fill="var(--svg-skin)"/>
+          <!-- Tronco levemente inclinado -->
+          <line x1="148" y1="62" x2="136" y2="104" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+          <!-- Braços à frente -->
+          <line x1="152" y1="68" x2="206" y2="68" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Meio agachamento -->
+          <polyline points="136,106 168,118 164,148" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Seta quadril para trás -->
+          <path d="M116 94 Q104 106 114 118" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="108,118 118,122 116,112" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO A 1: Agachamento Livre com Cadeira
+      agachamento_cadeira: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="65" y="150" width="190" height="8" rx="4" fill="var(--svg-mat)"/>
+          <!-- Cadeira atrás -->
+          <line x1="92" y1="72" x2="92" y2="150" stroke="var(--svg-prop)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="92" y1="112" x2="138" y2="112" stroke="var(--svg-prop)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="134" y1="112" x2="134" y2="150" stroke="var(--svg-prop)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Pessoa agachando até encostar -->
+          <circle cx="164" cy="54" r="12" fill="var(--svg-skin)"/>
+          <line x1="160" y1="68" x2="144" y2="108" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+          <line x1="164" y1="74" x2="220" y2="74" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <polyline points="144,108 184,112 180,148" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 90 L138 104" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+
+      // TREINO A 2: Flexão Inclinada no Sofá ou Mesa
+      flexao_inclinada: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <!-- Sofá/Apoio elevado à direita -->
+          <rect x="210" y="88" width="76" height="68" rx="8" fill="var(--svg-prop)"/>
+          <rect x="204" y="84" width="24" height="72" rx="6" fill="var(--svg-prop)"/>
+          <!-- Corpo reto inclinado -->
+          <circle cx="200" cy="56" r="11" fill="var(--svg-skin)"/>
+          <line x1="188" y1="66" x2="128" y2="104" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <line x1="128" y1="104" x2="72" y2="148" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+          <!-- Braço apoiado no sofá -->
+          <polyline points="184,72 198,86 212,86" fill="none" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Seta descida do peito -->
+          <path d="M168 48 L182 60" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="176,62 186,63 182,54" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO A 3: Ponte de Glúteo
+      ponte_gluteo: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="45" y="148" width="230" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Cabeça e ombros no colchonete -->
+          <circle cx="78" cy="134" r="11" fill="var(--svg-skin)"/>
+          <!-- Tronco elevado em linha reta até o joelho -->
+          <line x1="94" y1="138" x2="168" y2="102" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <!-- Coxa e canela -->
+          <polyline points="168,102 214,96 222,146" fill="none" stroke="var(--svg-shorts)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Braço apoiado no chão -->
+          <line x1="104" y1="142" x2="162" y2="144" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round"/>
+          <!-- Seta elevação do quadril -->
+          <path d="M168 84 L168 62" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="162,68 168,56 174,68" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO A 4: Prancha Adaptada nos Joelhos (PRECISÃO CRÍTICA)
+      prancha_joelhos: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="45" y="148" width="230" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Cabeça olhando para o chão -->
+          <circle cx="222" cy="96" r="11" fill="var(--svg-skin)"/>
+          <!-- Tronco reto dos ombros até os joelhos apoiados -->
+          <line x1="208" y1="102" x2="144" y2="118" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <!-- Coxas até os joelhos apoiados no colchonete -->
+          <line x1="144" y1="118" x2="104" y2="144" stroke="var(--svg-shorts)" stroke-width="14" stroke-linecap="round"/>
+          <!-- Canelas e pés elevados fora do chão -->
+          <line x1="104" y1="144" x2="72" y2="112" stroke="var(--svg-skin)" stroke-width="9" stroke-linecap="round"/>
+          <!-- Antebraços e cotovelos abaixo dos ombros -->
+          <polyline points="204,106 204,144 234,144" fill="none" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Linha guia de alinhamento e abdômen firme -->
+          <line x1="110" y1="130" x2="210" y2="88" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <text x="160" y="72" text-anchor="middle" fill="var(--svg-arrow)" font-size="11" font-weight="700">JOELHOS NO COLCHONETE • TRONCO RETO</text>
+        </svg>`,
+
+      // TREINO A 5: Polichinelo Sem Impacto
+      polichinelo_sem_impacto: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+          <circle cx="160" cy="48" r="12" fill="var(--svg-skin)"/>
+          <rect x="145" y="63" width="30" height="40" rx="9" fill="var(--svg-shirt)"/>
+          <!-- Braços acima da cabeça -->
+          <polyline points="146,68 126,42 140,22" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="174,68 194,42 180,22" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Uma perna fixa, outra abrindo lateralmente -->
+          <line x1="154" y1="104" x2="154" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <line x1="166" y1="104" x2="202" y2="146" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Seta passo lateral -->
+          <path d="M180 134 L214 134" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="208,128 218,134 208,140" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO B 1: Recuo / Afundo para Trás
+      recuo_afundo: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="65" y="150" width="190" height="8" rx="4" fill="var(--svg-mat)"/>
+          <circle cx="160" cy="36" r="12" fill="var(--svg-skin)"/>
+          <rect x="148" y="52" width="24" height="44" rx="8" fill="var(--svg-shirt)"/>
+          <!-- Perna da frente 90 graus -->
+          <polyline points="164,96 202,98 202,148" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Perna de trás descendo -->
+          <polyline points="154,96 146,138 112,146" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Seta passo para trás -->
+          <path d="M126 116 L102 116" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="108,110 96,116 108,122" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO B 2: Superman no Colchonete
+      superman: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Cabeça olhando para baixo -->
+          <circle cx="212" cy="118" r="11" fill="var(--svg-skin)"/>
+          <!-- Tronco e braços elevados suavemente -->
+          <path d="M138 142 Q178 140 206 128" fill="none" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <line x1="216" y1="126" x2="264" y2="112" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Pernas elevadas suavemente -->
+          <line x1="138" y1="142" x2="66" y2="122" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+          <!-- Setas elevação -->
+          <path d="M254 100 L254 80" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="248,86 254,74 260,86" fill="var(--svg-arrow)"/>
+          <path d="M74 110 L74 90" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="68,96 74,84 80,96" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO B 3: Dead Bug / Inseto Morto
+      dead_bug: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Deitado de costas com lombar colada no chão -->
+          <circle cx="96" cy="134" r="11" fill="var(--svg-skin)"/>
+          <line x1="112" y1="138" x2="178" y2="138" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <!-- Um braço para cima, outro esticado para trás -->
+          <line x1="122" y1="132" x2="122" y2="76" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <line x1="116" y1="136" x2="54" y2="122" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Uma perna a 90 graus, outra esticada à frente -->
+          <polyline points="178,136 184,92 224,92" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="180" y1="138" x2="256" y2="128" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+          <!-- Seta extensão oposta -->
+          <path d="M236 112 L262 112" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="256,106 268,112 256,118" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO B 4: Escalador Lento Elevado
+      escalador_elevado: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <!-- Sofá à direita -->
+          <rect x="214" y="88" width="72" height="68" rx="8" fill="var(--svg-prop)"/>
+          <circle cx="204" cy="54" r="11" fill="var(--svg-skin)"/>
+          <line x1="192" y1="64" x2="130" y2="102" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <line x1="192" y1="68" x2="218" y2="90" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Perna estendida atrás e joelho vindo ao peito -->
+          <line x1="130" y1="102" x2="72" y2="148" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+          <polyline points="134,104 166,118 148,138" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 132 L176 124" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="170,119 182,122 174,130" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // TREINO B 5: Marcha Rápida com Joelho Alto
+      marcha_joelho_alto: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+          <circle cx="158" cy="34" r="13" fill="var(--svg-skin)"/>
+          <rect x="145" y="50" width="26" height="44" rx="9" fill="var(--svg-shirt)"/>
+          <polyline points="148,58 124,78 134,98" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="170,58 192,70 202,48" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="154" y1="96" x2="152" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Joelho alto na linha da cintura -->
+          <polyline points="166,94 202,88 198,124" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M218 120 L218 82" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="212,88 218,76 224,88" fill="var(--svg-arrow)"/>
+        </svg>`,
+
+      // ALONGAMENTO 1: Peitoral na Parede
+      along_peitoral: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <!-- Parede à direita -->
+          <rect x="218" y="20" width="24" height="136" fill="var(--svg-prop)"/>
+          <circle cx="154" cy="38" r="12" fill="var(--svg-skin)"/>
+          <rect x="138" y="54" width="32" height="44" rx="9" fill="var(--svg-shirt)"/>
+          <line x1="146" y1="100" x2="146" y2="150" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <line x1="162" y1="100" x2="162" y2="150" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Braço apoiado na parede a 90 graus -->
+          <polyline points="170,64 214,64 214,34" fill="none" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="138" y1="64" x2="130" y2="106" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M132 78 Q154 88 178 78" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+
+      // ALONGAMENTO 2: Posição da Criança
+      posicao_crianca: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Quadril sobre calcanhares -->
+          <polyline points="236,144 196,144 212,110" fill="none" stroke="var(--svg-shorts)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Tronco curvado à frente -->
+          <path d="M210 112 Q166 96 130 132" fill="none" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="118" cy="134" r="11" fill="var(--svg-skin)"/>
+          <!-- Braços estendidos no chão -->
+          <line x1="136" y1="134" x2="62" y2="144" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M180 86 Q156 80 138 96" fill="none" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+
+      // ALONGAMENTO 3: Posterior de Coxa Sentado
+      posterior_coxa: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Perna estendida à frente -->
+          <line x1="126" y1="142" x2="246" y2="142" stroke="var(--svg-shorts)" stroke-width="13" stroke-linecap="round"/>
+          <!-- Tronco inclinado alcançando a canela -->
+          <line x1="126" y1="136" x2="170" y2="96" stroke="var(--svg-shirt)" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="182" cy="84" r="11" fill="var(--svg-skin)"/>
+          <line x1="168" y1="102" x2="224" y2="136" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M196 106 L220 120" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+
+      // ALONGAMENTO 4: Joelho ao Peito Deitado
+      joelho_peito: `
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+          <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+          <!-- Deitado de costas -->
+          <circle cx="236" cy="134" r="11" fill="var(--svg-skin)"/>
+          <line x1="220" y1="138" x2="152" y2="138" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+          <!-- Perna estendida no chão -->
+          <line x1="152" y1="142" x2="64" y2="142" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+          <!-- Joelho puxado ao peito -->
+          <polyline points="154,136 178,94 140,104" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Braços segurando o joelho -->
+          <line x1="208" y1="134" x2="178" y2="96" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M168 82 L192 88" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    /* =========================================================================
+       2. BANCO DE DADOS COMPLETO DOS EXERCÍCIOS (EXATAMENTE CONFORME O PLANO)
+       ========================================================================= */
+    const EXERCISES = {
+      warmup: [
+        {
+          id: 'rotacao_ombros',
+          name: 'Rotação de Ombros',
+          blockName: 'Aquecimento',
+          type: 'time',
+          duration: 60,
+          targetLabel: '60 segundos (30s trás / 30s frente)',
+          execution: 'Em pé, coluna ereta e braços soltos ao lado do corpo, faça círculos amplos e lentos com os ombros. 30 segundos girando para trás abrindo o peito e 30 segundos para frente.',
+          breathing: 'Respiração fluida e relaxada, sem prender o ar.',
+          errors: 'Evite encolher o pescoço em direção às orelhas ou tensionar os trapézios.',
+          prepSpeech: 'Vamos começar o aquecimento com Rotação de Ombros. Fique em pé com a coluna ereta e faça círculos amplos girando primeiro para trás. Atenção para não encolher o pescoço em direção às orelhas.',
+          midCue: 'Mantenha o pescoço relaxado e respire fundo.',
+          splits: [
+            { atRemaining: 30, text: 'Metade do tempo! Agora inverta e gire os ombros para a frente.' }
+          ]
+        },
+        {
+          id: 'rotacao_quadril',
+          name: 'Rotação de Quadril e Tornozelos',
+          blockName: 'Aquecimento',
+          type: 'time',
+          duration: 60,
+          targetLabel: '60 segundos (quadril e tornozelos)',
+          execution: 'Mãos na cintura, faça círculos amplos com o quadril (15s para cada lado). Depois apoie a mão na parede se precisar e gire cada tornozelo por 15 segundos.',
+          breathing: 'Respiração contínua e controlada.',
+          errors: 'Evite movimentos bruscos; se sentir desconforto, reduza a amplitude do círculo.',
+          prepSpeech: 'Próximo movimento: Rotação de Quadril e Tornozelos. Mãos na cintura, faça círculos suaves com o quadril. Evite movimentos bruscos.',
+          splits: [
+            { atRemaining: 45, text: 'Inverta o giro do quadril para o outro lado.' },
+            { atRemaining: 30, text: 'Agora tire o pé direito do chão e gire o tornozelo.' },
+            { atRemaining: 15, text: 'Troque o pé e gire o tornozelo esquerdo.' }
+          ]
+        },
+        {
+          id: 'marcha_leve',
+          name: 'Marcha Parada Leve',
+          blockName: 'Aquecimento',
+          type: 'time',
+          duration: 120,
+          targetLabel: '2 minutos (sem impacto)',
+          execution: 'Caminhe no lugar elevando os joelhos confortavelmente e movimentando os braços. Comece bem leve no primeiro minuto e acelere um pouco no segundo.',
+          breathing: 'Respiração ritmada pelo nariz e boca.',
+          errors: 'Não dê saltos e não bata o calcanhar com força no chão. Aterrisse macio com a ponta do pé primeiro.',
+          prepSpeech: 'Agora, Marcha Parada Leve por 2 minutos. Caminhe no lugar sem pular, aterrissando macio para proteger joelhos e tornozelos.',
+          splits: [
+            { atRemaining: 60, text: 'Metade do tempo! Pode acelerar levemente o ritmo da marcha, mantendo o passo macio.' }
+          ]
+        },
+        {
+          id: 'agachamento_curto',
+          name: 'Agachamento Curto',
+          blockName: 'Aquecimento',
+          type: 'reps',
+          reps: 10,
+          targetLabel: '10 repetições (meio agachamento)',
+          execution: 'Pés na largura dos ombros, pontas levemente para fora, braços à frente. Empurre o quadril para trás descendo apenas até a metade e suba contraindo glúteos.',
+          breathing: 'Inspire descendo, solte o ar subindo.',
+          errors: 'Não tire os calcanhares do chão e não deixe os joelhos fecharem para dentro.',
+          prepSpeech: 'Fechando o aquecimento: 10 repetições de Agachamento Curto. Desça apenas até a metade. Atenção para não tirar os calcanhares do chão e não deixar os joelhos fecharem para dentro.'
+        }
+      ],
+
+      circuitA: [
+        {
+          id: 'agachamento_cadeira',
+          name: 'Agachamento Livre com Cadeira',
+          blockName: 'Treino A',
+          type: 'reps',
+          reps: 12,
+          targetLabel: '10 a 12 repetições',
+          execution: 'Cadeira firme atrás de você. Pés na largura dos ombros, braços estendidos à frente. Desça jogando o quadril para trás, encoste de leve no assento sem soltar o peso e suba empurrando com os calcanhares.',
+          breathing: 'Inspire descendo, solte o ar subindo.',
+          errors: 'Não deixe os joelhos fecharem para dentro e não tire os calcanhares do chão.',
+          prepSpeech: 'Agachamento Livre com Cadeira. Jogue o quadril para trás, encoste de leve no assento sem relaxar o peso e suba pelos calcanhares. Cuidado para não deixar os joelhos fecharem para dentro.'
+        },
+        {
+          id: 'flexao_inclinada',
+          name: 'Flexão Inclinada (Sofá ou Mesa)',
+          blockName: 'Treino A',
+          type: 'reps',
+          reps: 10,
+          targetLabel: '8 a 12 repetições',
+          execution: 'Mãos apoiadas em superfície firme e elevada (braço do sofá, mesa pesada ou parede), pouco mais abertas que os ombros. Corpo em linha reta da cabeça aos calcanhares. Leve o peito em direção ao apoio e empurre.',
+          breathing: 'Inspire descendo, solte o ar ao empurrar.',
+          errors: 'Não deixe o quadril cair forçando a lombar e não abra os cotovelos totalmente na linha dos ombros; mantenha-os a cerca de 45 graus para trás.',
+          prepSpeech: 'Flexão Inclinada no sofá ou mesa firme. Corpo em linha reta. Atenção para não deixar o quadril cair forçando a lombar, e mantenha os cotovelos apontando levemente para trás.'
+        },
+        {
+          id: 'ponte_gluteo',
+          name: 'Ponte de Glúteo',
+          blockName: 'Treino A',
+          type: 'reps',
+          reps: 12,
+          targetLabel: '12 a 15 repetições',
+          execution: 'Deitado de costas no colchonete, joelhos dobrados, pés próximos ao quadril. Empurre o chão com os calcanhares e eleve o quadril até formar uma linha reta dos joelhos aos ombros, contraindo glúteos no topo por 1 segundo.',
+          breathing: 'Solte o ar subindo o quadril, inspire descendo devagar.',
+          errors: 'Não arqueie demais a lombar tentando subir além da linha dos ombros; a força deve vir dos glúteos e da parte de trás das coxas.',
+          prepSpeech: 'Ponte de Glúteo no colchonete. Empurre o chão com os calcanhares e contraia bem os glúteos no alto. Evite arquear demais a lombar.'
+        },
+        {
+          id: 'prancha_joelhos',
+          name: 'Prancha Adaptada nos Joelhos',
+          blockName: 'Treino A',
+          type: 'time',
+          durationKey: 'plankTime',
+          duration: 25,
+          targetLabel: '20 a 30 segundos',
+          execution: 'Antebraços no colchonete com cotovelos exatamente abaixo dos ombros e joelhos apoiados no chão. Corpo alinhado dos joelhos à cabeça, abdômen bem contraído e glúteos firmes. Olhe para o chão entre as mãos.',
+          breathing: 'Respiração curta e contínua; nunca prenda a respiração.',
+          errors: 'Não deixe a barriga despencar forçando a lombar e não levante a cabeça olhando para frente. Se sentir a lombar, pare e descanse.',
+          prepSpeech: 'Prancha Adaptada nos Joelhos. Cotovelos abaixo dos ombros, joelhos no colchonete e olhar para o chão. Não deixe a barriga despencar e continue respirando o tempo todo.',
+          midCue: 'Abdômen travado, glúteos firmes e continue respirando!'
+        },
+        {
+          id: 'polichinelo_sem_impacto',
+          name: 'Polichinelo Sem Impacto',
+          blockName: 'Treino A',
+          type: 'time',
+          duration: 40,
+          targetLabel: '40 segundos',
+          execution: 'Em pé, pés juntos. Dê um passo lateral com a perna direita enquanto sobe os dois braços acima da cabeça. Volte ao centro e repita imediatamente para a esquerda em ritmo constante.',
+          breathing: 'Respiração fluida, acompanhando o ritmo do movimento.',
+          errors: 'Evite fazer devagar demais ou bater o pé com força no chão; passo rápido, mas macio e sem saltos.',
+          prepSpeech: 'Polichinelo Sem Impacto por 40 segundos. Abra uma perna de cada vez subindo os braços em ritmo firme. Sem saltos e sem bater o pé com força no chão.',
+          midCue: 'Metade do tempo! Mantenha o ritmo firme e constante.'
+        }
+      ],
+
+      circuitB: [
+        {
+          id: 'recuo_afundo',
+          name: 'Recuo / Afundo para Trás',
+          blockName: 'Treino B',
+          type: 'reps',
+          reps: 16,
+          unilateral: true,
+          sideLabel: ['Perna direita', 'Perna esquerda'],
+          targetLabel: '8 repetições cada perna',
+          execution: 'Em pé, mãos na cintura ou uma mão na parede para equilíbrio. Dê um passo curto para trás e flexione os dois joelhos até o da frente ficar próximo a 90 graus. Empurre com o calcanhar da frente para subir.',
+          breathing: 'Inspire descendo, solte o ar subindo.',
+          errors: 'Não deixe o joelho da frente cair para dentro nem inclinar o tronco para frente; mantenha a coluna reta.',
+          prepSpeech: 'Recuo para trás, 8 repetições cada perna. Pode apoiar uma mão na parede para equilíbrio. Atenção para não inclinar o tronco para a frente nem deixar o joelho cair para dentro.'
+        },
+        {
+          id: 'superman',
+          name: 'Superman no Colchonete',
+          blockName: 'Treino B',
+          type: 'reps',
+          reps: 10,
+          targetLabel: '10 a 12 repetições',
+          execution: 'Deitado de bruços, braços esticados à frente e pernas estendidas. Contraia lombar e glúteos para elevar suavemente peito, braços e pernas alguns centímetros do chão por 1 segundo.',
+          breathing: 'Solte o ar ao elevar, inspire ao descer.',
+          errors: 'Não levante o queixo olhando para frente (olhe sempre para o colchonete) e não dê trancos tentando subir alto demais.',
+          prepSpeech: 'Superman no Colchonete. Deite-se de bruços e eleve suavemente peito, braços e pernas. Mantenha o olhar no colchonete e não dê trancos.'
+        },
+        {
+          id: 'dead_bug',
+          name: 'Dead Bug / Inseto Morto',
+          blockName: 'Treino B',
+          type: 'reps',
+          reps: 16,
+          unilateral: true,
+          sideLabel: ['Braço direito e perna esquerda', 'Braço esquerdo e perna direita'],
+          targetLabel: '8 repetições cada lado',
+          execution: 'Deitado de costas, braços retos para o teto e joelhos dobrados a 90 graus no ar. Pressione a lombar contra o colchonete. Estique braço direito para trás e perna esquerda à frente sem tocar o chão. Volte e alterne.',
+          breathing: 'Solte o ar devagar enquanto estica braço e perna, inspire ao retornar.',
+          errors: 'Não deixe a lombar descolar do chão formando um arco. Se arquear, desça menos a perna.',
+          prepSpeech: 'Dead Bug, o inseto morto, 8 de cada lado. Pressione bem a lombar contra o colchonete. Atenção para não deixar as costas formarem um arco quando a perna descer.'
+        },
+        {
+          id: 'escalador_elevado',
+          name: 'Escalador Lento Elevado',
+          blockName: 'Treino B',
+          type: 'time',
+          durationKey: 'plankTime',
+          duration: 25,
+          targetLabel: '20 a 30 segundos',
+          execution: 'Mãos apoiadas na largura dos ombros em um sofá firme ou cama estável, corpo inclinado em linha reta. Com abdômen travado, traga um joelho de cada vez em direção ao peito com controle.',
+          breathing: 'Respiração contínua, soltando o ar ao trazer o joelho à frente.',
+          errors: 'Não acelere dando saltinhos e não deixe o quadril subir demais ou afundar em direção ao apoio.',
+          prepSpeech: 'Escalador Lento Elevado no sofá firme. Traga um joelho de cada vez ao peito com controle. Não dê saltinhos e não deixe o quadril cair.',
+          midCue: 'Abdômen firme, controle o movimento sem pressa!'
+        },
+        {
+          id: 'marcha_joelho_alto',
+          name: 'Marcha Rápida com Joelho Alto',
+          blockName: 'Treino B',
+          type: 'time',
+          duration: 45,
+          targetLabel: '45 segundos',
+          execution: 'Em pé no colchonete, sem pular, mantenha sempre um pé no chão enquanto eleva o outro joelho até a linha da cintura, coordenando o movimento rápido dos braços.',
+          breathing: 'Respiração ritmada e profunda, sem prender o ar no final.',
+          errors: 'Não jogue o tronco para trás para subir o joelho e evite bater a sola do pé com força no chão.',
+          prepSpeech: 'Fechando a volta: Marcha Rápida com Joelho Alto por 45 segundos. Eleve os joelhos até a cintura sem pular e sem jogar o tronco para trás.',
+          midCue: 'Metade do tempo! Mantenha os braços ativos e o tronco firme.'
+        }
+      ],
+
+      cooldown: [
+        {
+          id: 'along_peitoral',
+          name: 'Alongamento de Peitoral na Parede',
+          blockName: 'Alongamento',
+          type: 'time',
+          duration: 60,
+          targetLabel: '60 segundos (30s cada lado)',
+          execution: 'Em pé ao lado de uma parede, apoie antebraço e palma na altura do ombro (cotovelo a 90 graus) e gire suavemente o tronco para o lado oposto. 30 segundos cada lado.',
+          breathing: 'Inspire fundo pelo nariz e solte devagar pela boca.',
+          errors: 'Não force a rotação até sentir dor aguda ou formigamento no braço.',
+          prepSpeech: 'Hora de desacelerar. Alongamento de Peitoral na Parede. Apoie o antebraço direito e gire suavemente o tronco. Não force até sentir dor ou formigamento.',
+          splits: [
+            { atRemaining: 30, text: 'Metade do tempo! Troque de lado agora e alongue o outro peitoral.' }
+          ]
+        },
+        {
+          id: 'posicao_crianca',
+          name: 'Posição da Criança',
+          blockName: 'Alongamento',
+          type: 'time',
+          duration: 90,
+          targetLabel: '1 min 30 seg',
+          execution: 'Ajoelhado no colchonete, leve o quadril para trás em direção aos calcanhares, incline o tronco à frente e estenda os braços no chão relaxando a cabeça.',
+          breathing: 'Respiração lenta e profunda, expandindo as costelas nas costas.',
+          errors: 'Se os joelhos incomodarem, mantenha o quadril um pouco mais elevado ou coloque uma toalha dobrada entre coxas e panturrilhas.',
+          prepSpeech: 'Posição da Criança no colchonete. Leve o quadril para trás e estenda os braços à frente, respirando bem fundo para soltar a lombar.',
+          midCue: 'Solte o ar devagar e relaxe os ombros.'
+        },
+        {
+          id: 'posterior_coxa',
+          name: 'Posterior de Coxa Sentado',
+          blockName: 'Alongamento',
+          type: 'time',
+          duration: 90,
+          targetLabel: '1 min 30 seg (45s cada perna)',
+          execution: 'Sentado no colchonete, uma perna estendida à frente e a outra dobrada com o pé na parte interna da coxa. Incline o tronco a partir do quadril alcançando a canela ou tornozelo. 45 segundos cada lado.',
+          breathing: 'Solte o ar ao inclinar à frente e mantenha respiração calma.',
+          errors: 'Não curve demais as costas nem dê impulsos; vá apenas até um alongamento confortável.',
+          prepSpeech: 'Posterior de Coxa Sentado. Estenda a perna esquerda à frente e incline o tronco suavemente sem dar impulsos.',
+          splits: [
+            { atRemaining: 45, text: 'Troque de perna agora! Estenda a outra perna e relaxe na respiração.' }
+          ]
+        },
+        {
+          id: 'joelho_peito',
+          name: 'Joelho ao Peito Deitado',
+          blockName: 'Alongamento',
+          type: 'time',
+          duration: 60,
+          targetLabel: '60 segundos (30s cada lado)',
+          execution: 'Deitado de costas, puxe suavemente um joelho dobrado em direção ao peito com as duas mãos, mantendo a outra perna estendida e relaxada no chão. 30 segundos cada lado.',
+          breathing: 'Respiração profunda e pausada, relaxando ombros e cabeça no colchonete.',
+          errors: 'Não levante a cabeça nem tensione os ombros enquanto puxa a perna.',
+          prepSpeech: 'Último alongamento: Joelho ao Peito Deitado. Puxe o joelho direito suavemente mantendo cabeça e ombros relaxados no colchonete.',
+          splits: [
+            { atRemaining: 30, text: 'Troque de lado agora! Puxe o joelho esquerdo suavemente.' }
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       3. ESTADO, CONFIGURAÇÕES & LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_SETTINGS_KEY = 'calistenia_pt_settings_v1';
+    const STORAGE_TRACKER_KEY = 'calistenia_pt_tracker_v1';
+
+    const DEFAULT_SETTINGS = {
+      rounds: 3,
+      restTime: 35,
+      plankTime: 25,
+      prepTime: 15,
+      repPace: 3,
+      voiceEnabled: true,
+      voiceURI: '',
+      voiceRate: 1.05,
+      theme: 'dark'
+    };
+
+    let settings = loadJSON(STORAGE_SETTINGS_KEY, DEFAULT_SETTINGS);
+    let tracker = loadJSON(STORAGE_TRACKER_KEY, { total: 0, last: null });
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+      } catch (e) {
+        return Object.assign({}, fallback);
+      }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+      } catch (e) {}
+    }
+
+    function saveTracker() {
+      try {
+        localStorage.setItem(STORAGE_TRACKER_KEY, JSON.stringify(tracker));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. MOTOR DE ÁUDIO (WEB AUDIO API + WEB SPEECH API PT-BR)
+       ========================================================================= */
+    let audioCtx = null;
+    let availableVoices = [];
+
+    function ensureAudioContext() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq = 660, duration = 0.14, type = 'sine', volume = 0.18, delay = 0) {
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      start() {
+        playTone(587.33, 0.11, 'triangle', 0.2, 0);
+        playTone(880, 0.22, 'triangle', 0.24, 0.12);
+      },
+      split() {
+        playTone(740, 0.12, 'sine', 0.2, 0);
+        playTone(740, 0.16, 'sine', 0.2, 0.16);
+      },
+      tick() {
+        playTone(520, 0.07, 'sine', 0.14, 0);
+      },
+      restEnd() {
+        playTone(660, 0.12, 'triangle', 0.2, 0);
+        playTone(990, 0.24, 'triangle', 0.22, 0.14);
+      },
+      complete() {
+        playTone(523.25, 0.14, 'triangle', 0.22, 0);
+        playTone(659.25, 0.14, 'triangle', 0.22, 0.15);
+        playTone(783.99, 0.16, 'triangle', 0.22, 0.30);
+        playTone(1046.5, 0.32, 'triangle', 0.25, 0.46);
+      }
+    };
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      availableVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
+      const select = document.getElementById('voiceSelect');
+      select.innerHTML = '';
+
+      if (availableVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Padrão do sistema (pt-BR)';
+        select.appendChild(opt);
+        return;
+      }
+
+      availableVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.voiceURI === settings.voiceURI) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      if (!settings.voiceURI) {
+        const br = availableVoices.find(v => v.lang.toLowerCase() === 'pt-br') || availableVoices[0];
+        if (br) {
+          settings.voiceURI = br.voiceURI;
+          select.value = br.voiceURI;
+        }
+      }
+    }
+
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      if (!settings.voiceEnabled || !text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'pt-BR';
+        utter.rate = parseFloat(settings.voiceRate) || 1.05;
+        utter.pitch = 1.0;
+        if (settings.voiceURI && availableVoices.length) {
+          const found = availableVoices.find(v => v.voiceURI === settings.voiceURI);
+          if (found) utter.voice = found;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       5. SCREEN WAKE LOCK API (MANTÉM A TELA ACESA NO CELULAR)
+       ========================================================================= */
+    let wakeLockSentinel = null;
+
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. MOTOR DO TREINO (FILA DE PASSOS, FASES E CRONÔMETROS)
+       ========================================================================= */
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 78; // 490.09
+
+    let workoutState = {
+      mode: 'fullA',
+      sessionTag: 'A',
+      steps: [],
+      currentIndex: 0,
+      phase: 'PREP', // 'PREP' | 'WORK' | 'REST'
+      isPaused: false,
+      timerId: null,
+      remainingSec: 0,
+      totalSec: 1,
+      repCurrent: 0,
+      repTotal: 0,
+      repElapsedMs: 0,
+      startedAt: 0,
+      completedExercises: 0,
+      midCueSpoken: false,
+      restPreviewSpoken: false,
+      splitsSpoken: new Set()
+    };
+
+    function buildWorkoutSteps(mode) {
+      const steps = [];
+      const rounds = Number(settings.rounds) || 3;
+      const restBetween = Number(settings.restTime) || 35;
+
+      const addBlock = (list, roundNum = null, totalRounds = null, withRest = false) => {
+        list.forEach((ex, idx) => {
+          const duration = ex.durationKey ? Number(settings[ex.durationKey]) || ex.duration : ex.duration;
+          const isLastInRound = idx === list.length - 1;
+          const isLastRound = !totalRounds || roundNum === totalRounds;
+          let restAfter = 0;
+          if (withRest) {
+            if (!isLastInRound) restAfter = restBetween;
+            else if (!isLastRound) restAfter = 90;
+          }
+          steps.push({
+            ...ex,
+            duration,
+            roundNum,
+            totalRounds,
+            restAfter
+          });
+        });
+      };
+
+      if (mode === 'fullA' || mode === 'warmup') addBlock(EXERCISES.warmup);
+      if (mode === 'fullA' || mode === 'circuitA') {
+        for (let r = 1; r <= rounds; r++) addBlock(EXERCISES.circuitA, r, rounds, true);
+      }
+      if (mode === 'fullB' || mode === 'circuitB') {
+        if (mode === 'fullB') addBlock(EXERCISES.warmup);
+        for (let r = 1; r <= rounds; r++) addBlock(EXERCISES.circuitB, r, rounds, true);
+      }
+      if (mode === 'fullA' || mode === 'fullB' || mode === 'cooldown') {
+        addBlock(EXERCISES.cooldown);
+      }
+      return steps;
+    }
+
+    function startWorkout(mode) {
+      ensureAudioContext();
+      const steps = buildWorkoutSteps(mode);
+      if (!steps.length) return;
+
+      const tagMap = {
+        fullA: 'A',
+        fullB: 'B',
+        circuitA: 'A',
+        circuitB: 'B',
+        warmup: 'Aquec.',
+        cooldown: 'Along.'
+      };
+
+      workoutState = {
+        mode,
+        sessionTag: tagMap[mode] || 'A',
+        steps,
+        currentIndex: 0,
+        phase: 'PREP',
+        isPaused: false,
+        timerId: null,
+        remainingSec: 0,
+        totalSec: 1,
+        repCurrent: 0,
+        repTotal: 0,
+        repElapsedMs: 0,
+        startedAt: Date.now(),
+        completedExercises: 0,
+        midCueSpoken: false,
+        restPreviewSpoken: false,
+        splitsSpoken: new Set()
+      };
+
+      showScreen('screenWorkout');
+      requestWakeLock();
+      enterPrepPhase();
+    }
+
+    function clearWorkoutTimer() {
+      if (workoutState.timerId) {
+        clearInterval(workoutState.timerId);
+        workoutState.timerId = null;
+      }
+    }
+
+    function updateRing(ratio, colorVar = 'var(--accent-sky)') {
+      const ring = document.getElementById('wkRingProgress');
+      const clamped = Math.max(0, Math.min(1, ratio));
+      ring.style.strokeDasharray = RING_CIRCUMFERENCE;
+      ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - clamped);
+      ring.style.stroke = colorVar;
+    }
+
+    function renderCommonExerciseUI(step) {
+      document.getElementById('wkBlockBadge').textContent = step.blockName;
+      document.getElementById('wkStepCounter').textContent = `${workoutState.currentIndex + 1} / ${workoutState.steps.length}`;
+      const pct = ((workoutState.currentIndex) / workoutState.steps.length) * 100;
+      document.getElementById('wkProgressFill').style.width = `${pct}%`;
+
+      document.getElementById('wkExerciseName').textContent = step.name;
+      const roundMeta = step.roundNum ? `Volta ${step.roundNum} de ${step.totalRounds} • ` : '';
+      document.getElementById('wkExerciseMeta').textContent = `${roundMeta}${step.blockName}`;
+      document.getElementById('wkTargetBadge').textContent =
+        step.type === 'time' ? `${step.duration} segundos` : step.targetLabel;
+
+      document.getElementById('wkIllustration').innerHTML = SVG_LIBRARY[step.id] || '';
+      document.getElementById('wkExecText').textContent = step.execution;
+      document.getElementById('wkBreathText').textContent = `Respiração: ${step.breathing}`;
+      document.getElementById('wkErrorsText').textContent = step.errors;
+    }
+
+    function enterPrepPhase() {
+      clearWorkoutTimer();
+      workoutState.phase = 'PREP';
+      workoutState.isPaused = false;
+      updatePauseButton();
+
+      const step = workoutState.steps[workoutState.currentIndex];
+      renderCommonExerciseUI(step);
+
+      document.getElementById('wkPhaseBadge').className = 'badge badge-amber';
+      document.getElementById('wkPhaseBadge').textContent = 'PREPARE-SE';
+      document.getElementById('wkNextPreview').classList.add('hidden');
+      document.getElementById('wkInfoContainer').classList.remove('hidden');
+      document.getElementById('wkRepCuePill').classList.add('hidden');
+
+      const prepSec = Number(settings.prepTime);
+      const actions = document.getElementById('wkPhaseActions');
+      actions.innerHTML = `
+        <button id="btnStartNow" class="btn btn-success">Começar agora</button>
+        <button id="btnRepeatPrep" class="btn btn-outline">Ouvir explicação novamente</button>
+      `;
+      document.getElementById('btnStartNow').onclick = () => enterWorkPhase();
+      document.getElementById('btnRepeatPrep').onclick = () => speak(step.prepSpeech);
+
+      speak(step.prepSpeech);
+
+      if (prepSec === 0) {
+        document.getElementById('wkTimerDisplay').textContent = 'PRONTO';
+        document.getElementById('wkTimerSub').textContent = 'Toque em Começar';
+        updateRing(1, 'var(--accent-amber)');
+        return;
+      }
+
+      workoutState.totalSec = prepSec;
+      workoutState.remainingSec = prepSec;
+      document.getElementById('wkTimerDisplay').textContent = `${prepSec}s`;
+      document.getElementById('wkTimerSub').textContent = 'Preparação';
+      updateRing(1, 'var(--accent-amber)');
+
+      workoutState.timerId = setInterval(() => {
+        if (workoutState.isPaused) return;
+        workoutState.remainingSec -= 1;
+        if (workoutState.remainingSec <= 3 && workoutState.remainingSec > 0) {
+          SFX.tick();
+        }
+        if (workoutState.remainingSec <= 0) {
+          enterWorkPhase();
+          return;
+        }
+        document.getElementById('wkTimerDisplay').textContent = `${workoutState.remainingSec}s`;
+        updateRing(workoutState.remainingSec / workoutState.totalSec, 'var(--accent-amber)');
+      }, 1000);
+    }
+
+    function enterWorkPhase() {
+      clearWorkoutTimer();
+      workoutState.phase = 'WORK';
+      workoutState.isPaused = false;
+      workoutState.midCueSpoken = false;
+      workoutState.splitsSpoken = new Set();
+      updatePauseButton();
+
+      const step = workoutState.steps[workoutState.currentIndex];
+      renderCommonExerciseUI(step);
+
+      document.getElementById('wkPhaseBadge').className = 'badge badge-emerald';
+      document.getElementById('wkPhaseBadge').textContent = 'EM EXECUÇÃO';
+      document.getElementById('wkNextPreview').classList.add('hidden');
+      document.getElementById('wkInfoContainer').classList.remove('hidden');
+
+      SFX.start();
+
+      if (step.type === 'time') {
+        startTimedExecution(step);
+      } else {
+        startRepExecution(step);
+      }
+    }
+
+    function startTimedExecution(step) {
+      workoutState.totalSec = step.duration;
+      workoutState.remainingSec = step.duration;
+
+      document.getElementById('wkRepCuePill').classList.add('hidden');
+      document.getElementById('wkTimerDisplay').textContent = formatSec(workoutState.remainingSec);
+      document.getElementById('wkTimerSub').textContent = 'Tempo restante';
+      updateRing(1, 'var(--accent-emerald)');
+
+      const actions = document.getElementById('wkPhaseActions');
+      actions.innerHTML = `<button id="btnFinishWork" class="btn btn-outline">Concluir exercício agora</button>`;
+      document.getElementById('btnFinishWork').onclick = () => finishCurrentWork();
+
+      speak(`Começando ${step.name}. Valendo!`);
+
+      workoutState.timerId = setInterval(() => {
+        if (workoutState.isPaused) return;
+        workoutState.remainingSec -= 1;
+
+        // Transições bilaterais / sub-fases
+        if (step.splits) {
+          step.splits.forEach(sp => {
+            if (workoutState.remainingSec === sp.atRemaining && !workoutState.splitsSpoken.has(sp.atRemaining)) {
+              workoutState.splitsSpoken.add(sp.atRemaining);
+              SFX.split();
+              speak(sp.text);
+            }
+          });
+        }
+
+        // Lembrete de postura no meio da série
+        const half = Math.floor(workoutState.totalSec / 2);
+        if (step.midCue && !workoutState.midCueSpoken && workoutState.remainingSec === half && workoutState.remainingSec > 6) {
+          workoutState.midCueSpoken = true;
+          speak(step.midCue);
+        }
+
+        // Contagem regressiva dos últimos 5 segundos
+        if (workoutState.remainingSec <= 5 && workoutState.remainingSec >= 1) {
+          SFX.tick();
+          speak(String(workoutState.remainingSec));
+        }
+
+        if (workoutState.remainingSec <= 0) {
+          finishCurrentWork();
+          return;
+        }
+
+        document.getElementById('wkTimerDisplay').textContent = formatSec(workoutState.remainingSec);
+        updateRing(workoutState.remainingSec / workoutState.totalSec, 'var(--accent-emerald)');
+      }, 1000);
+    }
+
+    function startRepExecution(step) {
+      workoutState.repTotal = step.reps;
+      workoutState.repCurrent = 0;
+
+      const paceSec = Number(settings.repPace);
+      const pill = document.getElementById('wkRepCuePill');
+      const actions = document.getElementById('wkPhaseActions');
+      actions.innerHTML = `<button id="btnFinishWork" class="btn btn-success">Concluir série agora</button>`;
+      document.getElementById('btnFinishWork').onclick = () => finishCurrentWork();
+
+      if (paceSec === 0) {
+        // Modo Manual
+        document.getElementById('wkTimerDisplay').textContent = `${step.reps}`;
+        document.getElementById('wkTimerSub').textContent = 'Repetições (Manual)';
+        pill.textContent = 'Faça no seu ritmo e toque em Concluir';
+        pill.classList.remove('hidden');
+        updateRing(1, 'var(--accent-emerald)');
+        speak(`Valendo! Faça ${step.reps} repetições no seu ritmo e toque em concluir.`);
+        return;
+      }
+
+      // Modo Guiado por Voz
+      pill.classList.remove('hidden');
+      pill.textContent = step.unilateral ? step.sideLabel[0] : 'Prepare a primeira repetição';
+      document.getElementById('wkTimerDisplay').textContent = `0 / ${step.reps}`;
+      document.getElementById('wkTimerSub').textContent = 'Repetições';
+      updateRing(0, 'var(--accent-emerald)');
+
+      speak(`Valendo! Vamos fazer ${step.reps} repetições juntos.`);
+
+      const halfRep = Math.floor(step.reps / 2);
+      const stepMs = Math.round(paceSec * 1000);
+
+      workoutState.timerId = setInterval(() => {
+        if (workoutState.isPaused) return;
+        workoutState.repCurrent += 1;
+
+        const r = workoutState.repCurrent;
+        document.getElementById('wkTimerDisplay').textContent = `${r} / ${step.reps}`;
+        updateRing(r / step.reps, 'var(--accent-emerald)');
+
+        if (step.unilateral) {
+          const sideTxt = r % 2 === 1 ? step.sideLabel[0] : step.sideLabel[1];
+          pill.textContent = sideTxt;
+        } else {
+          pill.textContent = r % 2 === 1 ? 'Controle a descida e suba firme' : 'Ótima postura, continue respirando';
+        }
+
+        SFX.tick();
+
+        if (r === halfRep) {
+          speak(`${r}. Metade da série, ótima postura!`);
+        } else if (r === step.reps) {
+          speak(`${r}! Série concluída!`);
+          clearWorkoutTimer();
+          setTimeout(() => {
+            if (workoutState.phase === 'WORK') finishCurrentWork();
+          }, 1200);
+          return;
+        } else {
+          speak(String(r));
+        }
+      }, stepMs);
+    }
+
+    function finishCurrentWork() {
+      clearWorkoutTimer();
+      workoutState.completedExercises += 1;
+      const step = workoutState.steps[workoutState.currentIndex];
+
+      if (workoutState.currentIndex >= workoutState.steps.length - 1) {
+        completeWorkout();
+        return;
+      }
+
+      if (step.restAfter && step.restAfter > 0) {
+        enterRestPhase(step.restAfter);
+      } else {
+        workoutState.currentIndex += 1;
+        enterPrepPhase();
+      }
+    }
+
+    function enterRestPhase(restSeconds) {
+      clearWorkoutTimer();
+      workoutState.phase = 'REST';
+      workoutState.isPaused = false;
+      workoutState.restPreviewSpoken = false;
+      workoutState.totalSec = restSeconds;
+      workoutState.remainingSec = restSeconds;
+      updatePauseButton();
+
+      const nextStep = workoutState.steps[workoutState.currentIndex + 1];
+
+      document.getElementById('wkPhaseBadge').className = 'badge badge-sky';
+      document.getElementById('wkPhaseBadge').textContent = restSeconds >= 90 ? 'DESCANSO ENTRE VOLTAS' : 'DESCANSO';
+      document.getElementById('wkExerciseName').textContent = 'Respire e recupere o fôlego';
+      document.getElementById('wkExerciseMeta').textContent = 'Aproveite para beber um gole de água';
+      document.getElementById('wkTargetBadge').textContent = `${restSeconds}s`;
+      document.getElementById('wkRepCuePill').classList.add('hidden');
+      document.getElementById('wkInfoContainer').classList.add('hidden');
+
+      if (nextStep) {
+        document.getElementById('wkIllustration').innerHTML = SVG_LIBRARY[nextStep.id] || '';
+        document.getElementById('wkNextPreview').classList.remove('hidden');
+        document.getElementById('wkNextName').textContent = nextStep.name;
+        document.getElementById('wkNextMeta').textContent =
+          `${nextStep.type === 'time' ? nextStep.duration + ' segundos' : nextStep.targetLabel} • ${nextStep.blockName}`;
+      }
+
+      const actions = document.getElementById('wkPhaseActions');
+      actions.innerHTML = `
+        <button id="btnAddRest" class="btn btn-outline">+15s descanso</button>
+        <button id="btnSkipRest" class="btn btn-primary">Pular descanso</button>
+      `;
+      document.getElementById('btnAddRest').onclick = () => {
+        workoutState.remainingSec += 15;
+        workoutState.totalSec += 15;
+        document.getElementById('wkTimerDisplay').textContent = formatSec(workoutState.remainingSec);
+      };
+      document.getElementById('btnSkipRest').onclick = () => {
+        clearWorkoutTimer();
+        workoutState.currentIndex += 1;
+        enterPrepPhase();
+      };
+
+      document.getElementById('wkTimerDisplay').textContent = formatSec(workoutState.remainingSec);
+      document.getElementById('wkTimerSub').textContent = 'Descanso';
+      updateRing(1, 'var(--accent-sky)');
+
+      speak(restSeconds >= 90 ? 'Volta concluída! Excelente trabalho. Descanse 90 segundos.' : 'Muito bem! Descanse.');
+
+      workoutState.timerId = setInterval(() => {
+        if (workoutState.isPaused) return;
+        workoutState.remainingSec -= 1;
+
+        if (workoutState.remainingSec === 12 && !workoutState.restPreviewSpoken && nextStep) {
+          workoutState.restPreviewSpoken = true;
+          speak(`Em breve: ${nextStep.name}. Já pode ir se posicionando.`);
+        }
+
+        if (workoutState.remainingSec <= 3 && workoutState.remainingSec >= 1) {
+          SFX.tick();
+        }
+
+        if (workoutState.remainingSec <= 0) {
+          SFX.restEnd();
+          clearWorkoutTimer();
+          workoutState.currentIndex += 1;
+          enterPrepPhase();
+          return;
+        }
+
+        document.getElementById('wkTimerDisplay').textContent = formatSec(workoutState.remainingSec);
+        updateRing(workoutState.remainingSec / workoutState.totalSec, 'var(--accent-sky)');
+      }, 1000);
+    }
+
+    function completeWorkout() {
+      clearWorkoutTimer();
+      releaseWakeLock();
+      SFX.complete();
+
+      const elapsedSec = Math.max(1, Math.round((Date.now() - workoutState.startedAt) / 1000));
+      document.getElementById('sumDuration').textContent = formatSec(elapsedSec);
+      document.getElementById('sumExercises').textContent = String(workoutState.completedExercises);
+      document.getElementById('sumWorkoutTag').textContent = workoutState.sessionTag;
+
+      showScreen('screenSummary');
+      speak('Parabéns! Você concluiu o seu treino de calistenia com sucesso. Ótimo trabalho!');
+    }
+
+    /* =========================================================================
+       7. INTERFACE, CONTROLES, DECK MODAL E INICIALIZAÇÃO
+       ========================================================================= */
+    function formatSec(totalSeconds) {
+      const m = Math.floor(totalSeconds / 60);
+      const s = totalSeconds % 60;
+      return m > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${s}s`;
+    }
+
+    function showScreen(id) {
+      ['screenHome', 'screenWorkout', 'screenSummary'].forEach(s => {
+        document.getElementById(s).classList.toggle('hidden', s !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function updatePauseButton() {
+      const lbl = document.getElementById('pauseLabel');
+      const icon = document.getElementById('pauseIcon');
+      if (workoutState.isPaused) {
+        lbl.textContent = 'Retomar';
+        icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+      } else {
+        lbl.textContent = 'Pausar';
+        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+      }
+    }
+
+    function renderTracker() {
+      const next = tracker.last === 'A' ? 'B' : 'A';
+      document.getElementById('statTotalWorkouts').textContent = String(tracker.total || 0);
+      document.getElementById('statLastWorkout').textContent = tracker.last || '—';
+      document.getElementById('statNextWorkout').textContent = next;
+      document.getElementById('nextSuggestionBadge').textContent = `Sugestão: Treino ${next}`;
+
+      document.getElementById('cardTrainA').classList.toggle('recommended', next === 'A');
+      document.getElementById('cardTrainB').classList.toggle('recommended', next === 'B');
+    }
+
+    function applySettingsUI() {
+      document.documentElement.setAttribute('data-theme', settings.theme || 'dark');
+
+      document.querySelectorAll('.segmented[data-setting]').forEach(group => {
+        const key = group.getAttribute('data-setting');
+        const currentVal = String(settings[key]);
+        group.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-val') === currentVal);
+        });
+      });
+
+      document.getElementById('toggleVoice').checked = Boolean(settings.voiceEnabled);
+      document.getElementById('voiceRate').value = settings.voiceRate;
+      document.getElementById('voiceRateLabel').textContent = `${Number(settings.voiceRate).toFixed(2)}x`;
+    }
+
+    function renderDeck(blockKey) {
+      const list = EXERCISES[blockKey] || [];
+      const container = document.getElementById('deckList');
+      container.innerHTML = list.map((ex, i) => `
+        <div class="deck-card">
+          <div class="deck-card-header">
+            <div>
+              <span class="badge badge-sky">${i + 1}. ${ex.blockName}</span>
+              <h4 style="margin: 6px 0 2px; font-size: 1rem;">${ex.name}</h4>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">${ex.targetLabel}</span>
+            </div>
+            <button class="btn btn-outline" style="padding: 7px 10px; font-size: 0.76rem;" data-speak-ex="${blockKey}:${i}">
+              Ouvir
+            </button>
+          </div>
+          <div class="illustration-box" style="min-height: 150px; margin-bottom: 10px;">
+            ${SVG_LIBRARY[ex.id] || ''}
+          </div>
+          <div class="info-box info-box-exec">
+            <div class="info-box-title">Como Fazer</div>
+            <p>${ex.execution}</p>
+            <p class="breath-note">Respiração: ${ex.breathing}</p>
+          </div>
+          <div class="info-box info-box-warn" style="margin-bottom: 0;">
+            <div class="info-box-title">Erros a Evitar</div>
+            <p>${ex.errors}</p>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-speak-ex]').forEach(btn => {
+        btn.onclick = () => {
+          ensureAudioContext();
+          const [blk, idx] = btn.getAttribute('data-speak-ex').split(':');
+          const ex = EXERCISES[blk][Number(idx)];
+          if (ex) speak(ex.prepSpeech);
+        };
+      });
+    }
+
+    function bindEvents() {
+      // Botões de início de treino
+      document.querySelectorAll('[data-launch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          startWorkout(btn.getAttribute('data-launch'));
+        });
+      });
+
+      // Botões segmentados de configuração
+      document.querySelectorAll('.segmented[data-setting]').forEach(group => {
+        const key = group.getAttribute('data-setting');
+        group.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            settings[key] = Number(btn.getAttribute('data-val'));
+            saveSettings();
+            applySettingsUI();
+          });
+        });
+      });
+
+      // Controles de voz
+      document.getElementById('toggleVoice').addEventListener('change', e => {
+        settings.voiceEnabled = e.target.checked;
+        saveSettings();
+      });
+
+      document.getElementById('voiceSelect').addEventListener('change', e => {
+        settings.voiceURI = e.target.value;
+        saveSettings();
+      });
+
+      document.getElementById('voiceRate').addEventListener('input', e => {
+        settings.voiceRate = parseFloat(e.target.value);
+        document.getElementById('voiceRateLabel').textContent = `${settings.voiceRate.toFixed(2)}x`;
+        saveSettings();
+      });
+
+      document.getElementById('btnTestAudio').addEventListener('click', () => {
+        ensureAudioContext();
+        SFX.start();
+        speak('Olá! Áudio e voz do seu Personal Trainer ativados. Vamos treinar com postura e segurança!');
+        showToast('Áudio desbloqueado e testado');
+      });
+
+      // Alternar tema
+      document.getElementById('btnToggleTheme').addEventListener('click', () => {
+        settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+        saveSettings();
+        applySettingsUI();
+      });
+
+      // Controles durante o treino
+      document.getElementById('btnPauseResume').addEventListener('click', () => {
+        workoutState.isPaused = !workoutState.isPaused;
+        updatePauseButton();
+        if (workoutState.isPaused) {
+          stopSpeech();
+          showToast('Treino pausado');
+        } else {
+          showToast('Treino retomado');
+        }
+      });
+
+      document.getElementById('btnReplayVoice').addEventListener('click', () => {
+        ensureAudioContext();
+        const step = workoutState.steps[workoutState.currentIndex];
+        if (step) speak(step.prepSpeech);
+      });
+
+      document.getElementById('btnPrevStep').addEventListener('click', () => {
+        if (workoutState.currentIndex > 0) {
+          clearWorkoutTimer();
+          stopSpeech();
+          workoutState.currentIndex -= 1;
+          enterPrepPhase();
+        }
+      });
+
+      document.getElementById('btnNextStep').addEventListener('click', () => {
+        clearWorkoutTimer();
+        stopSpeech();
+        if (workoutState.phase === 'PREP') {
+          enterWorkPhase();
+        } else if (workoutState.phase === 'WORK') {
+          finishCurrentWork();
+        } else {
+          workoutState.currentIndex += 1;
+          enterPrepPhase();
+        }
+      });
+
+      document.getElementById('btnExitWorkout').addEventListener('click', () => {
+        clearWorkoutTimer();
+        stopSpeech();
+        releaseWakeLock();
+        showScreen('screenHome');
+      });
+
+      // Tela de conclusão
+      document.getElementById('btnSaveAndHome').addEventListener('click', () => {
+        tracker.total = (tracker.total || 0) + 1;
+        if (workoutState.sessionTag === 'A' || workoutState.sessionTag === 'B') {
+          tracker.last = workoutState.sessionTag;
+        }
+        saveTracker();
+        renderTracker();
+        showScreen('screenHome');
+        showToast('Treino salvo no seu histórico!');
+      });
+
+      document.getElementById('btnHomeNoSave').addEventListener('click', () => {
+        showScreen('screenHome');
+      });
+
+      // Modal do Deck de Exercícios
+      document.getElementById('btnOpenDeck').addEventListener('click', () => {
+        renderDeck('warmup');
+        document.getElementById('deckModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseDeck').addEventListener('click', () => {
+        stopSpeech();
+        document.getElementById('deckModal').classList.add('hidden');
+      });
+
+      document.getElementById('deckModal').addEventListener('click', e => {
+        if (e.target.id === 'deckModal') {
+          stopSpeech();
+          document.getElementById('deckModal').classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('#deckTabs .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#deckTabs .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderDeck(btn.getAttribute('data-deck'));
+        });
+      });
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      applySettingsUI();
+      renderTracker();
+      bindEvents();
+      populateVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+    });
+  </script>
+</body>
+</html>

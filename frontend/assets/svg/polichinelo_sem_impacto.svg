@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="80" y="150" width="160" height="8" rx="4" fill="var(--svg-mat)"/>
+  <circle cx="160" cy="48" r="12" fill="var(--svg-skin)"/>
+  <rect x="145" y="63" width="30" height="40" rx="9" fill="var(--svg-shirt)"/>
+  <!-- Braços acima da cabeça -->
+  <polyline points="146,68 126,42 140,22" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="174,68 194,42 180,22" fill="none" stroke="var(--svg-skin)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Uma perna fixa, outra abrindo lateralmente -->
+  <line x1="154" y1="104" x2="154" y2="148" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+  <line x1="166" y1="104" x2="202" y2="146" stroke="var(--svg-shorts)" stroke-width="11" stroke-linecap="round"/>
+  <!-- Seta passo lateral -->
+  <path d="M180 134 L214 134" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="208,128 218,134 208,140" fill="var(--svg-arrow)"/>
+</svg>

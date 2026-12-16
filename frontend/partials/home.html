@@ -1,0 +1,184 @@
+<main id="screenHome">
+  <!-- Rastreador Semanal -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Seu Progresso Semanal
+      </h2>
+      <span id="nextSuggestionBadge" class="badge badge-emerald">Sugestão: Treino A</span>
+    </div>
+    <div class="tracker-grid">
+      <div class="tracker-stat">
+        <span id="statTotalWorkouts" class="stat-value">0</span>
+        <span class="stat-label">Treinos feitos</span>
+      </div>
+      <div class="tracker-stat">
+        <span id="statLastWorkout" class="stat-value">—</span>
+        <span class="stat-label">Último treino</span>
+      </div>
+      <div class="tracker-stat">
+        <span id="statNextWorkout" class="stat-value">A</span>
+        <span class="stat-label">Próximo sugerido</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seletor de Treinos -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Escolher Treino
+      </h2>
+      <span class="badge badge-sky">1,91m • 115kg • Zero Impacto</span>
+    </div>
+
+    <div class="workout-cards">
+      <button id="cardTrainA" class="workout-launch-card" data-launch="fullA">
+        <div>
+          <span class="badge badge-sky">30 min • Completo</span>
+          <h3>Treino A Completo</h3>
+          <p>Aquecimento (5m) + Circuito Força Base &amp; Gasto Calórico + Alongamento (5m).</p>
+        </div>
+        <span class="launch-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Iniciar Treino A
+        </span>
+      </button>
+
+      <button id="cardTrainB" class="workout-launch-card" data-launch="fullB">
+        <div>
+          <span class="badge badge-sky">30 min • Completo</span>
+          <h3>Treino B Completo</h3>
+          <p>Aquecimento (5m) + Circuito Core, Postura &amp; Resistência + Alongamento (5m).</p>
+        </div>
+        <span class="launch-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Iniciar Treino B
+        </span>
+      </button>
+    </div>
+
+    <div class="setting-label setting-label-spaced">Blocos Individuais Rápidos</div>
+    <div class="quick-blocks">
+      <button class="quick-btn" data-launch="warmup">
+        <span>Só Aquecimento (5m)</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="quick-btn" data-launch="circuitA">
+        <span>Só Circuito A</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="quick-btn" data-launch="circuitB">
+        <span>Só Circuito B</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="quick-btn" data-launch="cooldown">
+        <span>Só Alongamento (5m)</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Configurações do Personal Trainer -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-sky)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Configurações do Treino e Voz
+      </h2>
+    </div>
+
+    <div class="settings-grid">
+      <div class="setting-item">
+        <span class="setting-label">Voltas no Circuito</span>
+        <div class="segmented" data-setting="rounds">
+          <button class="seg-btn" data-val="2">2 voltas (Sem 1-2)</button>
+          <button class="seg-btn" data-val="3">3 voltas (Completo)</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <span class="setting-label">Descanso entre Exercícios</span>
+        <div class="segmented" data-setting="restTime">
+          <button class="seg-btn" data-val="30">30s</button>
+          <button class="seg-btn" data-val="35">35s</button>
+          <button class="seg-btn" data-val="40">40s</button>
+          <button class="seg-btn" data-val="45">45s</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <span class="setting-label">Tempo de Prancha / Escalador</span>
+        <div class="segmented" data-setting="plankTime">
+          <button class="seg-btn" data-val="20">20s</button>
+          <button class="seg-btn" data-val="25">25s</button>
+          <button class="seg-btn" data-val="30">30s</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <span class="setting-label">Preparação (Explicação do Personal)</span>
+        <div class="segmented" data-setting="prepTime">
+          <button class="seg-btn" data-val="12">12s</button>
+          <button class="seg-btn" data-val="15">15s</button>
+          <button class="seg-btn" data-val="18">18s</button>
+          <button class="seg-btn" data-val="0">Manual</button>
+        </div>
+      </div>
+
+      <div class="setting-item full-span">
+        <span class="setting-label">Contagem de Repetições Guiada por Voz</span>
+        <div class="segmented" data-setting="repPace">
+          <button class="seg-btn" data-val="4">Lento (4s/rep)</button>
+          <button class="seg-btn" data-val="3">Normal (3s/rep)</button>
+          <button class="seg-btn" data-val="2.5">Dinâmico (2.5s)</button>
+          <button class="seg-btn" data-val="0">Manual</button>
+        </div>
+      </div>
+
+      <div class="setting-item full-span">
+        <div class="toggle-row setting-field">
+          <span class="setting-label setting-label-inline">Voz do Personal Trainer (PT-BR)</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleVoice" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-field">
+          <label for="voiceSelect" class="setting-label">Voz disponível no navegador</label>
+          <select id="voiceSelect" class="select-input">
+            <option value="">Padrão Português (Brasil)</option>
+          </select>
+        </div>
+
+        <div class="setting-field-lg">
+          <label for="voiceRate" class="setting-label">Velocidade da fala: <strong id="voiceRateLabel">1.05x</strong></label>
+          <div class="range-row">
+            <span class="range-bound">0.9x</span>
+            <input type="range" id="voiceRate" min="0.9" max="1.25" step="0.05" value="1.05" />
+            <span class="range-bound">1.25x</span>
+          </div>
+        </div>
+
+        <button id="btnTestAudio" class="btn btn-outline btn-full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          Testar Voz e Áudio (Desbloquear no Celular)
+        </button>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+  <!-- Cabeça olhando para baixo -->
+  <circle cx="212" cy="118" r="11" fill="var(--svg-skin)"/>
+  <!-- Tronco e braços elevados suavemente -->
+  <path d="M138 142 Q178 140 206 128" fill="none" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+  <line x1="216" y1="126" x2="264" y2="112" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <!-- Pernas elevadas suavemente -->
+  <line x1="138" y1="142" x2="66" y2="122" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+  <!-- Setas elevação -->
+  <path d="M254 100 L254 80" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="248,86 254,74 260,86" fill="var(--svg-arrow)"/>
+  <path d="M74 110 L74 90" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="68,96 74,84 80,96" fill="var(--svg-arrow)"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="156" width="280" height="6" rx="3" fill="var(--svg-floor)"/>
+  <rect x="40" y="148" width="240" height="9" rx="4" fill="var(--svg-mat)"/>
+  <!-- Deitado de costas -->
+  <circle cx="236" cy="134" r="11" fill="var(--svg-skin)"/>
+  <line x1="220" y1="138" x2="152" y2="138" stroke="var(--svg-shirt)" stroke-width="18" stroke-linecap="round"/>
+  <!-- Perna estendida no chão -->
+  <line x1="152" y1="142" x2="64" y2="142" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round"/>
+  <!-- Joelho puxado ao peito -->
+  <polyline points="154,136 178,94 140,104" fill="none" stroke="var(--svg-shorts)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Braços segurando o joelho -->
+  <line x1="208" y1="134" x2="178" y2="96" stroke="var(--svg-skin)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M168 82 L192 88" stroke="var(--svg-arrow)" stroke-width="3" stroke-linecap="round"/>
+</svg>
